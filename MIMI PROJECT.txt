@@ -1,0 +1,68 @@
+# ------------------------------
+# SMART GROCERY BILLING SYSTEM
+# ------------------------------
+
+# Inventory stored using dictionary
+inventory = {
+    "rice": {"price": 50, "stock": 10},
+    "oil": {"price": 120, "stock": 5},
+    "sugar": {"price": 40, "stock": 8},
+    "tea": {"price": 30, "stock": 15}
+}
+
+cart = []  # list to store purchased items
+
+print("=== Welcome to Smart Grocery Billing System ===")
+
+while True:
+    print("\nAvailable Items:")
+    for item in inventory:
+        print(f"- {item} (Price: {inventory[item]['price']}, Stock: {inventory[item]['stock']})")
+
+    choice = input("\nEnter item name to buy (or 'exit' to finish): ").lower()
+
+    if choice == "exit":
+        break
+
+    # Check if item exists
+    if choice in inventory:
+        qty = int(input("Enter quantity: "))
+
+        # Condition check from PDF (if, elif, else)
+        if qty <= inventory[choice]["stock"]:
+            inventory[choice]["stock"] -= qty
+            cart.append((choice, qty, inventory[choice]["price"]))
+            print("Item added to cart!")
+        else:
+            print("❌ Not enough stock available.")
+    else:
+        print("❌ Item not found in inventory.")
+
+# BILLING SECTION
+print("\n======================")
+print("       FINAL BILL")
+print("======================")
+
+total = 0
+
+for item, qty, price in cart:
+    amount = qty * price
+    total += amount
+    print(f"{item}  x {qty} = {amount}")
+
+print("----------------------")
+print("Total Amount:", total)
+
+# Create a set to remove duplicate items
+unique_items = set([item for item, qt, pr in cart])
+print("\nUnique Items Purchased:", unique_items)
+
+# Save to file using "with open" (from PDF)
+with open("grocery_bill.txt", "w") as file:
+    file.write("==== GROCERY BILL ====\n")
+    for item, qty, price in cart:
+        file.write(f"{item} x {qty} = {qty * price}\n")
+    file.write(f"\nTotal: {total}\n")
+    file.write(f"\nUnique Items: {unique_items}")
+
+print("\nBill saved to grocery_bill.txt successfully!")
